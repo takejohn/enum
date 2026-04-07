@@ -5,6 +5,8 @@ import {
 	ScreamingKebabCase,
 	ScreamingSnakeCase,
 	SnakeCase,
+	Transform,
+	TransformationType,
 } from './string-types.ts';
 
 function isSeparator(input: string): boolean {
@@ -77,7 +79,8 @@ export function toCamelCase<S extends string>(input: S): CamelCase<S> {
 	if (pascalCase == '') {
 		return '' as CamelCase<S>;
 	} else {
-		return pascalCase.charAt(0).toLowerCase() + pascalCase.slice(1) as CamelCase<S>;
+		return pascalCase.charAt(0).toLowerCase() +
+			pascalCase.slice(1) as CamelCase<S>;
 	}
 }
 
@@ -107,4 +110,30 @@ export function toScreamingKebabCase<S extends string>(
 	return split(input).map((part) => part.toUpperCase()).join(
 		'-',
 	) as ScreamingKebabCase<S>;
+}
+
+export function transform<
+	Input extends string,
+	Type extends TransformationType,
+>(input: Input, style: Type): Transform<Input, Type> {
+	switch (style) {
+		case 'lowercase':
+			return input.toLowerCase() as Transform<Input, Type>;
+		case 'UPPERCASE':
+			return input.toUpperCase() as Transform<Input, Type>;
+		case 'PascalCase':
+			return toPascalCase(input) as Transform<Input, Type>;
+		case 'camelCase':
+			return toCamelCase(input) as Transform<Input, Type>;
+		case 'snake_case':
+			return toSnakeCase(input) as Transform<Input, Type>;
+		case 'SCREAMING_SNAKE_CASE':
+			return toScreamingSnakeCase(input) as Transform<Input, Type>;
+		case 'kebab-case':
+			return toKebabCase(input) as Transform<Input, Type>;
+		case 'SCREAMING-KEBAB-CASE':
+			return toScreamingKebabCase(input) as Transform<Input, Type>;
+		default:
+			throw new TypeError(`Unknown transformation type: '${style}'`);
+	}
 }

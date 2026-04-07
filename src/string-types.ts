@@ -77,3 +77,24 @@ export type KebabCase<S extends string> = Lowercase<Join<Split<S>, '-'>>;
 export type ScreamingKebabCase<S extends string> = Uppercase<
 	Join<Split<S>, '-'>
 >;
+
+export type TransformationType =
+	| 'lowercase'
+	| 'UPPERCASE'
+	| 'PascalCase'
+	| 'camelCase'
+	| 'snake_case'
+	| 'SCREAMING_SNAKE_CASE'
+	| 'kebab-case'
+	| 'SCREAMING-KEBAB-CASE';
+
+export type Transform<Input extends string, Style extends TransformationType> =
+	Style extends 'lowercase' ? Lowercase<Input>
+		: Style extends 'UPPERCASE' ? Uppercase<Input>
+		: Style extends 'PascalCase' ? PascalCase<Input>
+		: Style extends 'camelCase' ? CamelCase<Input>
+		: Style extends 'snake_case' ? SnakeCase<Input>
+		: Style extends 'SCREAMING_SNAKE_CASE' ? ScreamingSnakeCase<Input>
+		: Style extends 'kebab-case' ? KebabCase<Input>
+		: Style extends 'SCREAMING-KEBAB-CASE' ? ScreamingKebabCase<Input>
+		: never;
